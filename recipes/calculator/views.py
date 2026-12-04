@@ -10,14 +10,15 @@ DATA = {
         'макароны, г': 0.3,
         'сыр, г': 0.05,
     },
-    'buter': {
+    'butter': {
         'хлеб, ломтик': 1,
         'колбаса, ломтик': 1,
         'сыр, ломтик': 1,
         'помидор, ломтик': 1,
     },
-    # можете добавить свои рецепты ;)
+    # можете добавить свои рецепты;
 }
+
 
 # Напишите ваш обработчик. Используйте DATA как источник данных
 # Результат - render(request, 'calculator/index.html', context)
@@ -28,3 +29,44 @@ DATA = {
 #     'ингредиент2': количество2,
 #   }
 # }
+
+def omlet(request):
+    servings = int(request.GET.get('servings', 1))
+    recipe_data = {}
+
+    for ingredient, amount in DATA['omlet'].items():
+        recipe_data[ingredient] = round(amount * servings,2)
+
+    context = {
+        'recipe': recipe_data,
+        'servings': servings
+    }
+    return render(request, 'calculator/index.html', context)
+
+
+def pasta(request):
+    servings = int(request.GET.get('servings', 1))
+    recipe_data = {}
+
+    for ingredient, amount in DATA['pasta'].items():
+        recipe_data[ingredient] = round(amount * servings,2)
+
+    context = {
+        'recipe': recipe_data,
+        'servings': servings
+    }
+    return render(request, 'calculator/index.html', context)
+
+
+def butter(request):
+    servings = int(request.GET.get('servings', 1))
+    recipe_data = {}
+
+    for ingredient, amount in DATA['butter'].items():
+        recipe_data[ingredient] = round(amount * servings,2)
+
+    context = {
+        'recipe': recipe_data,
+        'servings': servings
+    }
+    return render(request, 'calculator/index.html', context)
